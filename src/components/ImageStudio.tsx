@@ -160,7 +160,7 @@ export function ImageStudio({
                     src={slot.url}
                     alt={`配图 ${index + 1}：${suggestion}`}
                     className="h-full w-full object-cover"
-                    loading="lazy"
+                    loading={demoMode ? "eager" : "lazy"}
                   />
                 ) : (
                   <div
