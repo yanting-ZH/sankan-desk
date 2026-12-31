@@ -1,37 +1,22 @@
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-
-# next.js
-/.next/
-/out/
-next-env.d.ts
-
-# production / worker build
-/build
-/.test-build/
-/.pnpm-store/
-/.chrome-profile/
-/.edge-profile/
-/.open-next/
-/.wrangler/
-.wrangler/
-
-# local environment files — never commit real credentials
-.env
-.env.*
+node_modules/
+.npm-cache/
+dist/
+.checks/
+adp/private/
+*.log
+.next/
+.env*
 !.env.example
-
-# vercel
-.vercel
-
-# debug / misc
 *.tsbuildinfo
-/live-last-result.json
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
+next-env.d.ts
+.test-build/
+*.zip
+*.xlsx
+*.bak
+*.tmp
+*.pem
+*.key
+/热点营销助手.html
+/运营后台.html
 .DS_Store
+Thumbs.db

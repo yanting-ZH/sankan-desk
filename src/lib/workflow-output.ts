@@ -3,9 +3,9 @@ import {
   parseVideoShots,
   SHOT_START_LABELS,
   type VideoShot,
-} from "./video-shots";
+} from "./video-shots.ts";
 
-export type { VideoShot } from "./video-shots";
+export type { VideoShot } from "./video-shots.ts";
 
 export type DecisionStatus = "recommended" | "skipped" | "undecided";
 

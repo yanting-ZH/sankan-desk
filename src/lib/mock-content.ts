@@ -1,4 +1,4 @@
-import { parseWorkflowOutput, type ContentCard } from "./workflow-output";
+import { parseWorkflowOutput, type ContentCard } from "./workflow-output.ts";
 
 /**
  * 演示数据：只用于 /api/workflow/mock 和本地验收。

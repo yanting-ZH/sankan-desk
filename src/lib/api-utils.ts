@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import {readFileSync} from 'node:fs'
+import {parseEnv} from 'node:util'
 
 export interface ApiErrorBody {
   ok: false;
@@ -45,8 +47,16 @@ export function missingEnvResponse(names: string[]): NextResponse<ApiErrorBody> 
   );
 }
 
+// Only server routes use this fallback. Never expose the contents of the local env file.
+let original: Record<string, string | undefined> | undefined
 export function envValue(name: string): string {
-  return (process.env[name] ?? "").trim();
+  if (process.env[name] !== undefined) return process.env[name]!.trim()
+  if (!original && process.env.SANKAN_ENV_FILE) {
+    try {
+      original = parseEnv(readFileSync(process.env.SANKAN_ENV_FILE, 'utf8'))
+    } catch { original = {} }
+  }
+  return original?.[name]?.trim() ?? ''
 }
 
 export function normalizeBaseUrl(

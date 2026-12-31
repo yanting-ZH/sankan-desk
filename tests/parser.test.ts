@@ -6,16 +6,16 @@ import {
   parseFieldMap,
   parseNumberedList,
   parseWorkflowOutput,
-} from "../src/lib/workflow-output";
+} from "../src/lib/workflow-output.ts";
 import {
   buildCombinedFilmShot,
   buildCombinedVideoPrompt,
   parseVideoShots,
   splitShotTimeRange,
   videoDurationForShot,
-} from "../src/lib/video-shots";
-import { MAX_XHS_IMAGE_PROMPTS } from "../src/lib/media-types";
-import { miniMaxHttpError } from "../src/lib/upstream-errors";
+} from "../src/lib/video-shots.ts";
+import { MAX_XHS_IMAGE_PROMPTS } from "../src/lib/media-types.ts";
+import { miniMaxHttpError } from "../src/lib/upstream-errors.ts";
 
 interface CardOptions {
   title?: string;
